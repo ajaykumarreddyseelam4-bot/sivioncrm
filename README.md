@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sivion CRM Admin Frontend
 
-## Getting Started
+Next.js App Router frontend for Sivion's internal CRM admin workspace.
 
-First, run the development server:
+## Run locally
 
-```bash
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to reach the Admin sign-in.
+Each role has its own sign-in and portal routes:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `/admin/login` — Admin sign-in; `/admin` — dashboard metrics, lead status/source summaries, recent activity, and follow-ups
+- `/bde/login` — BDE sign-in; `/bde` — BDE workspace
+- `/ceo/login` — CEO/MD sign-in; `/ceo` — executive dashboard
+- `/admin/users` — user search, role/account controls, BDE approvals, and password-reset UI
+- `/admin/leads` — lead search/filters, create/edit, duplicate warning, assignment, soft-delete, details, and CSV export
+- `/admin/configuration` — service, source, status, and priority lists
+- `/admin/recycle-bin` — deleted leads/clients, search/filter, and confirmed restore
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`/admin/team` redirects to `/admin/users` for compatibility.
 
-## Learn More
+## API and demo-data boundary
 
-To learn more about Next.js, take a look at the following resources:
+The sign-in screens are frontend demonstrations only: credentials are not
+validated, stored, or sent, and submitting a form opens that role's demo
+workspace. The admin screens use shared in-memory demo state so changes remain
+visible while navigating between routes; refreshing the page resets the demo data.
+The API contract types are isolated in `app/admin/admin-api.ts`. Backend routes, real authentication, server-side authorization, persistent storage, audit logging,
+and password-reset delivery have not been specified or connected. The
+password-reset form validates the entry but never stores or sends the password.
+Do not treat UI role controls as access control.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The Clients, Opportunities, Follow-ups, Quotations, and Reports navigation
+entries are marked as future scope and are not represented as working features.
+The recycle-bin fixtures include example client records, but a full client
+management screen is not part of this admin UI delivery. Sample records are
+fictional and intended only for frontend demonstration.
