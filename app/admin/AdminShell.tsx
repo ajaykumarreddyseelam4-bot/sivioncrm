@@ -21,6 +21,7 @@ const adminNavigation = [
 ];
 
 const pageTitles: Record<string, string> = {
+  "/": "Dashboard",
   "/admin": "Dashboard",
   "/admin/users": "User Management",
   "/admin/team": "User Management",
@@ -100,7 +101,7 @@ export default function AdminShell({
         <p className={styles.navCaption}>{isCeo ? "EXECUTIVE WORKSPACE" : "ADMIN WORKSPACE"}</p>
         <nav className={styles.navigation} aria-label={`${mode} pages`}>
           {navigation.map((item) => {
-            const active = pathname === item.href || (item.href !== (isCeo ? "/ceo" : "/admin") && pathname.startsWith(`${item.href}/`));
+            const active = pathname === item.href || (pathname === "/" && !isCeo && item.href === "/admin") || (item.href !== (isCeo ? "/ceo" : "/admin") && pathname.startsWith(`${item.href}/`));
             const content = (
               <>
                 <span className={styles.navIcon}>{item.icon}</span>

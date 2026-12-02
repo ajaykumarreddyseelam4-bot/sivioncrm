@@ -1,5 +1,13 @@
-import { redirect } from "next/navigation";
+import AdminShell from "./admin/AdminShell";
+import OverviewPage from "./admin/OverviewPage";
+import { Suspense } from "react";
 
 export default function Home() {
-  redirect("/admin/login");
+  return (
+    <Suspense fallback={null}>
+      <AdminShell>
+        <OverviewPage />
+      </AdminShell>
+    </Suspense>
+  );
 }

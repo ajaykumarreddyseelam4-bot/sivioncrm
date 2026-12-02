@@ -13,7 +13,7 @@ const blankDraft = (leadId = ""): FollowUpDraft => ({
   leadId,
   scheduledDate: getToday(),
   scheduledTime: "10:00",
-  channel: "Call",
+  channel: "Phone Call",
   status: "Planned",
   notes: "",
   outcome: "",
